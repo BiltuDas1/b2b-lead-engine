@@ -1415,6 +1415,21 @@ files = [
 crypto = ["cryptography (>=3.4.0)"]
 
 [[package]]
+name = "pyotp"
+version = "2.10.0"
+description = "Python One Time Password Library"
+optional = false
+python-versions = ">=3.8"
+groups = ["main"]
+files = [
+    {file = "pyotp-2.10.0-py3-none-any.whl", hash = "sha256:1df2f6a1bcc3bb0716172a5215ddc2f8c7c7fd26a13df9927d52e1746934836c"},
+    {file = "pyotp-2.10.0.tar.gz", hash = "sha256:d01e9703443616b03c57c700b5cbffd56a1f929c1b0f8f03131bc78c1fca9d3f"},
+]
+
+[package.extras]
+test = ["coverage", "mypy", "ruff", "wheel"]
+
+[[package]]
 name = "pypika-tortoise"
 version = "0.6.5"
 description = "Forked from pypika and streamline just for tortoise-orm"
@@ -2276,4 +2291,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14"
-content-hash = "95b44453fa935762ad61d72db63bdc66ac95b6916a6caef6a38e514fbf9bc175"
+content-hash = "411a14ccd60f68d32256b2ab73db8f0a6073b5ab851cbbb6f7c978b2b72f62b1"
