@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 from schemas import validation_error
-from . import users
+from . import users, upload, jobs
 
 api_router = APIRouter(
   prefix="/api/v1",
@@ -22,3 +22,5 @@ api_router = APIRouter(
 )
 
 api_router.include_router(users.router)
+api_router.include_router(upload.router)
+api_router.include_router(jobs.router)
