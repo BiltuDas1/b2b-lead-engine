@@ -19,6 +19,10 @@ class Leads(Model):
   notes = fields.TextField(null=True)
   created_at = fields.DatetimeField(auto_now_add=True)
 
+  @classmethod
+  async def without_email_records(cls):
+    return await cls.filter(email_leads__isnull=True)
+
 
 class LeadRecordStatus(str, Enum):
   IN_PROGRESS = "in_progress"

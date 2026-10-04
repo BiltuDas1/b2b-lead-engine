@@ -1,6 +1,6 @@
 import pandas
 from pathlib import Path
-from core import settings
+from core import settings, cache
 from models import Leads, LeadRecords, LeadRecordStatus
 from typing import Any, cast
 from tortoise.transactions import in_transaction
@@ -38,3 +38,4 @@ async def process_csv(filename: str):
   await record.save()
 
   os.remove(file_path)
+  cache.is_stale.set()
