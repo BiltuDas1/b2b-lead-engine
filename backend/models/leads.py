@@ -12,11 +12,13 @@ class Leads(Model):
   company_name = fields.CharField(max_length=255)
   company_website = fields.CharField(max_length=2048, null=True)
   industry = fields.CharField(max_length=255, null=True)
-  business_domain = fields.CharField(max_length=255, null=True)
-  designation = fields.CharField(max_length=255, null=True)
+  business_domain = fields.TextField(null=True)
   email = fields.CharField(max_length=255, unique=True)
   country = fields.CharField(max_length=255, null=True)
-  notes = fields.TextField(null=True)
+  city = fields.CharField(max_length=255, null=True)
+  phone = fields.CharField(max_length=255, null=True)
+  company_size_segment = fields.CharField(max_length=255, null=True)
+  email_type = fields.CharField(max_length=255, null=True)
   created_at = fields.DatetimeField(auto_now_add=True)
 
   @classmethod
