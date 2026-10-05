@@ -17,6 +17,8 @@ class EmailLeads(Model):
   )
 
   lead = fields.ForeignKeyField(leads.Leads, related_name="email_leads")
+  email_subject = fields.TextField()
+  email_body = fields.TextField()
   status = fields.CharEnumField(
     EmailLeadStatus,
     default=EmailLeadStatus.SUCCESS,
