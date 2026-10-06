@@ -1,10 +1,13 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from schemas.process import ProcessCSVSchema
 from services import process
 from utils.status import Response, HTTPStatus
+from dependency import session
 
 
-router = APIRouter(prefix="/jobs", tags=["Jobs"])
+router = APIRouter(
+  prefix="/jobs", tags=["Jobs"], dependencies=[Depends(session.verify_session)]
+)
 
 
 @router.post("/process-csv")
