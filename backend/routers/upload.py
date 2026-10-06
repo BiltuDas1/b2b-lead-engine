@@ -6,15 +6,16 @@ import re
 from core import settings
 from utils.status import Response, HTTPStatus
 from dependency import session
+from schemas.response import upload
 
 
 router = APIRouter(
-  prefix="/upload", tags=["Upload"], dependencies=[Depends(session.verify_session)]
+  prefix="/upload", dependencies=[Depends(session.verify_session)]
 )
 MAX_FILENAME_LENGTH = 50
 
 
-@router.post("/file")
+@router.post("/file", response_model=upload.UploadFile, status_code=HTTPStatus.HTTP_201_CREATED)
 async def upload_file(file: UploadFile = File(...)):
   filename = file.filename
 

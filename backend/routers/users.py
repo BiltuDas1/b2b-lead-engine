@@ -5,10 +5,10 @@ from schemas.login import LoginSchema
 from services.login import login_user
 from utils import auth_cookie
 
-router = APIRouter(prefix="/auth", tags=["Users"])
+router = APIRouter(prefix="/auth")
 
 
-@router.post("/login")
+@router.post("/login", summary="Login User")
 async def login(request: LoginSchema):
   """
   Endpoint to perform login operation

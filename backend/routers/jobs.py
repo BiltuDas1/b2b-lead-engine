@@ -6,7 +6,7 @@ from dependency import session
 
 
 router = APIRouter(
-  prefix="/jobs", tags=["Jobs"], dependencies=[Depends(session.verify_session)]
+  prefix="/jobs", dependencies=[Depends(session.verify_session)]
 )
 
 
