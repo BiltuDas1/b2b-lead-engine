@@ -13,19 +13,7 @@ class AccessTokenPayload:
 
 
 class AccessToken:
-  def __init__(self, sub: str, access_token: str | None = None):
-    if access_token is not None:
-      self.__payload = AccessTokenPayload(
-        **jwt.decode(
-          access_token,
-          key=settings.EDDSA_KEY.public_key(),
-          algorithms=["EdDSA"],
-          verify=True,
-        )
-      )
-      self.__token = access_token
-      return
-
+  def __init__(self, sub: str):
     now = int(time.time())
     self.__payload = AccessTokenPayload(
       sub=sub,
@@ -50,3 +38,17 @@ class AccessToken:
 
   def expiry_time(self) -> int:
     return self.__payload.exp
+
+  @classmethod
+  def from_token(cls, token: str) -> AccessToken:
+    obj = cls.__new__(cls)
+    obj.__payload = AccessTokenPayload(
+      **jwt.decode(
+        token,
+        key=settings.EDDSA_KEY.public_key(),
+        algorithms=["EdDSA"],
+        verify=True,
+      )
+    )
+    obj.__token = token
+    return obj

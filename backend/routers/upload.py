@@ -1,12 +1,16 @@
 from pathlib import Path
 from datetime import datetime
-from fastapi import APIRouter, UploadFile, File
+from fastapi import APIRouter, UploadFile, File, Depends
 import shutil
 import re
 from core import settings
 from utils.status import Response, HTTPStatus
+from dependency import session
 
-router = APIRouter(prefix="/upload", tags=["Upload"])
+
+router = APIRouter(
+  prefix="/upload", tags=["Upload"], dependencies=[Depends(session.verify_session)]
+)
 MAX_FILENAME_LENGTH = 50
 
 
